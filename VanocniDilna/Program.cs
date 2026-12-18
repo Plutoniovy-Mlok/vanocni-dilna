@@ -7,21 +7,13 @@
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.WriteLine("Vesele Vanoce!");
 
-            List<string> gifts = new List<string> { };
+            List<Present> gifts = new List<Present> { };
             GiftLoop(gifts);
             Console.WriteLine(ListPrint(gifts));
 
-            
 
 
-
-
-
-
-
-
-
-            static void GiftLoop(List<string> gifts)
+            static void GiftLoop(List<Present> gifts)
             {
                 bool end = false;
                 while (!end)
@@ -34,17 +26,24 @@
                     }
                     else
                     {
-                        gifts.Add(input);
+                        int price;
+                        string inputPrice = Console.ReadLine();
+                        while (!int.TryParse(inputPrice, out price))
+                        {
+                            Console.WriteLine("Zadejte cenu dárku:");
+                            inputPrice = Console.ReadLine();
+                        }
+                        gifts.Add(new Present(input, price));
                     }
                 }
             }
             
-            static string ListPrint(List<string> gifts)
+            static string ListPrint(List<Present> gifts)
             {
                 string output = "Seznam dárků:\n";
-                foreach (string gift in gifts)
+                foreach (Present gift in gifts)
                 {
-                    output += "- " + gift + "\n";
+                    output += "- " + gift.Name + "Cena: " + gift.Price + " Kč\n";
                 }
                 return output;
             }
