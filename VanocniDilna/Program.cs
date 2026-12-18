@@ -8,8 +8,10 @@
             Console.WriteLine("Vesele Vanoce!");
 
             List<string> gifts = new List<string> { };
+            GiftLoop(gifts);
+            Console.WriteLine(ListPrint(gifts));
 
-
+            
 
 
 
@@ -37,7 +39,15 @@
                 }
             }
             
-
+            static string ListPrint(List<string> gifts)
+            {
+                string output = "Seznam dárků:\n";
+                foreach (string gift in gifts)
+                {
+                    output += "- " + gift + "\n";
+                }
+                return output;
+            }
         }
     }
 }
