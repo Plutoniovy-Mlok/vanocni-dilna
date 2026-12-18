@@ -10,7 +10,7 @@
             List<Present> gifts = new List<Present> { };
             GiftLoop(gifts);
             Console.WriteLine(ListPrint(gifts));
-
+            Console.WriteLine(Tree(5));
 
 
             static void GiftLoop(List<Present> gifts)
@@ -46,6 +46,19 @@
                     output += "- " + gift.Name + "Cena: " + gift.Price + " Kč\n";
                 }
                 return output;
+            }
+
+            static string Tree(int height)
+            {
+                string tree = "";
+                for (int i = 0; i < height; i++)
+                {
+                    tree += new string(' ', height - i);
+                    tree += new string('*', i * 2 + 1);
+                    tree += new string(' ', height - i);
+                    tree += "\n";
+                }
+                return tree;
             }
         }
     }
