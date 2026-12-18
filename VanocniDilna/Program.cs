@@ -8,20 +8,36 @@
             Console.WriteLine("Vesele Vanoce!");
 
             List<string> gifts = new List<string> { };
-            bool end = false;
-            while (!end)
+
+
+
+
+
+
+
+
+
+
+
+            static void GiftLoop(List<string> gifts)
             {
-                Console.WriteLine("Zadejte dárek (nebo enter nebo 'konec' pro ukončení):");
-                string input = Console.ReadLine();
-                if (input == "" || input.ToLower() == "konec")
+                bool end = false;
+                while (!end)
                 {
-                    end = true;
-                }
-                else
-                {
-                    gifts.Add(input);
+                    Console.WriteLine("Zadejte dárek (nebo enter nebo 'konec' pro ukončení):");
+                    string input = Console.ReadLine();
+                    if (input == "" || input.ToLower() == "konec")
+                    {
+                        end = true;
+                    }
+                    else
+                    {
+                        gifts.Add(input);
+                    }
                 }
             }
+            
+
         }
     }
 }
