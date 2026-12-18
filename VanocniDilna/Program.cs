@@ -10,7 +10,16 @@
             List<Present> gifts = new List<Present> { };
             GiftLoop(gifts);
             Console.WriteLine(ListPrint(gifts));
-            Console.WriteLine(Tree(5));
+            Console.WriteLine("Zadejte výšku stromku:");
+            string inputHeight = Console.ReadLine();
+            int height;
+            while (!int.TryParse(inputHeight, out height))
+            {
+                Console.WriteLine("Zadejte výšku stromku:");
+                inputHeight = Console.ReadLine();
+            }
+            Console.WriteLine(Tree(height));
+            Console.ReadLine();
 
 
             static void GiftLoop(List<Present> gifts)
@@ -56,6 +65,13 @@
                     tree += new string(' ', height - i);
                     tree += new string('*', i * 2 + 1);
                     tree += new string(' ', height - i);
+                    tree += "\n";
+                }
+                for (int i = 0; i < height / 5; i++)
+                {
+                    tree += new string(' ', height -1);
+                    tree += "| |";
+                    tree += new string(' ', height - 1);
                     tree += "\n";
                 }
                 return tree;
